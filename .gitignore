@@ -1,0 +1,15 @@
+# python
+dist/
+*.pyc
+*.egg-info/
+__pycache__/
+.coverage
+.ruff_cache
+.pytest_cache
+.mypy_cache
+.venv
+/htmlcov
+
+.DS_Store
+
+
