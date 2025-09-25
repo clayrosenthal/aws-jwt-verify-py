@@ -4,55 +4,53 @@
 
 ## Installation
 
-`pip install aws-jwt-verify-py`
+`pip install aws-jwt-verify`
 
 This library can be used with Python 3.10 or higher.
 
 ## Basic usage
 
-TODO: change rest of readme to python examples
-
 ### Amazon Cognito
 
-```typescript
-import { CognitoJwtVerifier } from "aws-jwt-verify";
+```python
+from aws_jwt_verify import CognitoJwtVerifier
 
-// Verifier that expects valid access tokens:
-const verifier = CognitoJwtVerifier.create({
-  userPoolId: "<user_pool_id>",
-  tokenUse: "access",
-  clientId: "<client_id>",
-});
+# Verifier that expects valid access tokens:
+verifier = CognitoJwtVerifier(
+  userPoolId="<user_pool_id>",
+  tokenUse="access",
+  clientId="<client_id>",
+)
 
-try {
-  const payload = await verifier.verify(
-    "eyJraWQeyJhdF9oYXNoIjoidk..." // the JWT as string
-  );
-  console.log("Token is valid. Payload:", payload);
-} catch {
-  console.log("Token not valid!");
-}
+try:
+  payload = verifier.verify(
+    "eyJraWQeyJhdF9oYXNoIjoidk..." # the JWT as string
+  )
+  print("Token is valid. Payload:", payload)
+except:
+  print("Token not valid!")
+
 ```
 
 See all verify parameters for Amazon Cognito JWTs [here](#cognitojwtverifier-verify-parameters).
 
 ### Other IDPs
 
-```typescript
-import { JwtVerifier } from "aws-jwt-verify";
+```python
+from aws_jwt_verify import JwtVerifier
 
-const verifier = JwtVerifier.create({
-  issuer: "https://example.com/", // set this to the expected "iss" claim on your JWTs
-  audience: "<audience>", // set this to the expected "aud" claim on your JWTs
-  jwksUri: "https://example.com/.well-known/jwks.json", // set this to the JWKS uri from your OpenID configuration
-});
+verifier = JwtVerifier(
+  issuer="https://example.com/", # set this to the expected "iss" claim on your JWTs
+  audience="<audience>", # set this to the expected "aud" claim on your JWTs
+  jwksUri="https://example.com/.well-known/jwks.json", # set this to the JWKS uri from your OpenID configuration
+)
 
-try {
-  const payload = await verifier.verify("eyJraWQeyJhdF9oYXNoIjoidk...");
-  console.log("Token is valid. Payload:", payload);
-} catch {
-  console.log("Token not valid!");
-}
+try:
+  payload = verifier.verify("eyJraWQeyJhdF9oYXNoIjoidk...")
+  print("Token is valid. Payload:", payload)
+except:
+  print("Token not valid!")
+
 ```
 
 See all verify parameters for JWTs from any IDP [here](#JwtVerifier-verify-parameters).
@@ -61,28 +59,28 @@ See all verify parameters for JWTs from any IDP [here](#JwtVerifier-verify-param
 
 To make special cases work, you can use lower level constructs directly:
 
-```typescript
-import { verifyJwt } from "aws-jwt-verify/jwt-verifier"; // there is also verifyJwtSync() for if you already have the JWK(S) at hand
-import { SimpleJwksCache } from "aws-jwt-verify/jwk";
+```python
+from aws_jwt_verify.jwt import verify_jwt # there is also verify_jwt_async() for if you are running async
+from aws_jwt_verify.jwk import SimpleJwksCache
 
-// E.g. use SimpleJwksCache to fetch and cache JSON Web Key Sets (JWKS)
-// SimpleJwksCache will deal with key rotations automatically
-const jwksCache = new SimpleJwksCache();
+# E.g. use SimpleJwksCache to fetch and cache JSON Web Key Sets (JWKS)
+# SimpleJwksCache will deal with key rotations automatically
+jwksCache = SimpleJwksCache()
 
-try {
-  const payload = await verifyJwt(
-    "eyJraWQeyJhdF9oYXNoIjoidk...", // the JWT as string
-    "https://example.com/.well-known/jwks.json", // set this to the JWKS uri from your OpenID configuration
-    {
-      issuer: "<iss>", // set this to the expected iss claim on the JWT (or to null, to skip this check)
-      audience: "<aud>", // set this to the expected aud claim on the JWT (or to null, to skip this check)
+try:
+  payload = verify_jwt(
+    "eyJraWQeyJhdF9oYXNoIjoidk...", # the JWT as string
+    "https://example.com/.well-known/jwks.json", # set this to the JWKS uri from your OpenID configuration
+    options={
+      "issuer": "<iss>", # set this to the expected iss claim on the JWT (or to null, to skip this check)
+      "audience": "<aud>", # set this to the expected aud claim on the JWT (or to null, to skip this check)
     },
-    jwksCache.getJwk.bind(jwksCache) // use JWKS cache (optional)
-  );
-  console.log("Token is valid. Payload:", payload);
-} catch {
-  console.log("Token not valid!");
-}
+    jwk_fetcher=jwksCache, # use JWKS cache (optional)
+  )
+  print("Token is valid. Payload:", payload)
+except:
+  print("Token not valid!")
+
 ```
 
 ### Application Load Balancer
@@ -94,24 +92,25 @@ When the [Application Load Balancer authentication feature at listener level](ht
 
 The user claims token can be verified with the `AlbJwtVerifier`:
 
-```typescript
+```python
+from aws_jwt_verify import AlbJwtVerifier 
 import { AlbJwtVerifier } from "aws-jwt-verify";
 
-// Verifier that expects valid user claims tokens:
-const verifier = AlbJwtVerifier.create({
-  albArn: "<alb_arn>",
-  issuer: "<issuer>", // set this to the expected "iss" claim on your JWTs
-  clientId: "<client_id>", // set this to the expected "client" claim on your JWTs
-});
+# Verifier that expects valid user claims tokens:
+verifier = AlbJwtVerifier(
+  albArn="<alb_arn>",
+  issuer="<issuer>", # set this to the expected "iss" claim on your JWTs
+  clientId="<client_id>", # set this to the expected "client" claim on your JWTs
+)
 
-try {
-  const payload = await verifier.verify(
-    "eyJraWQeyJhdF9oYXNoIjoidk..." // the user claims JWT as string, provided in the x-amzn-oidc-data HTTP header
-  );
-  console.log("Token is valid. Payload:", payload);
-} catch {
-  console.log("Token not valid!");
-}
+try:
+  payload = verifier.verify(
+    "eyJraWQeyJhdF9oYXNoIjoidk..." # the user claims JWT as string, provided in the x-amzn-oidc-data HTTP header
+  )
+  print("Token is valid. Payload:", payload)
+except:
+  print("Token not valid!")
+
 ```
 
 See all verify parameters for Amazon Application Load Balancer JWTs [here](#albjwtverifier-verify-parameters).
@@ -119,7 +118,7 @@ See all verify parameters for Amazon Application Load Balancer JWTs [here](#albj
 ## Philosophy of this library
 
 - Do one thing and do it well. Focus solely on **verifying** JWTs.
-- Pure **TypeScript** library that can be used in **Node.js** v18 and above (both CommonJS and ESM supported), as well in the modern evergreen Web browser.
+- Pure **Python** library that can be used in **Python** 3.11 and above.
 - Support both **Amazon Cognito** as well as any other **OIDC-compatible IDP** as first class citizen.
 - **0** runtime dependencies, batteries included. This library includes all necessary code to verify JWTs. E.g. it contains a simple (and pluggable) **HTTP** helper to fetch the **JWKS** from the JWKS URI.
 - Opinionated towards the **best practices** as described by the IETF in [JSON Web Token Best Current Practices](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-jwt-bcp-02#section-3).
@@ -145,13 +144,7 @@ This library was specifically designed to be easy to use in:
 - [API Gateway Lambda authorizers](#api-gateway-lambda-authorizer---rest)
 - [AppSync Lambda authorizers](#appsync-lambda-authorizer)
 - [CloudFront Lambda@Edge](#cloudfront-lambdaedge)
-- Node.js APIs, e.g. running in AWS Fargate, that need to verify incoming JWTs
-
-## Usage in the Web browser
-
-Many webdev toolchains (e.g. [CreateReactApp](https://github.com/facebook/create-react-app)) make including `npm` libraries in your web app easy, in which case using this library in your web app should just work.
-
-If you need to bundle this library manually yourself, be aware that this library uses [subpath imports](https://nodejs.org/api/packages.html#subpath-imports), to automatically select the Web crypto implementation when bundling for the browser. This is supported out-of-the-box by [webpack](https://webpack.js.org/) and [esbuild](https://esbuild.github.io/). An example of using this library in a Vite web app, with Cypress tests, is included in this repository [here](tests/vite-app/).
+- Python APIs, e.g. running in AWS Fargate, that need to verify incoming JWTs
 
 ## Table of Contents
 
@@ -189,6 +182,8 @@ If you need to bundle this library manually yourself, be aware that this library
   - [Express](#express)
 - [Security](#security)
 - [License](#license)
+
+TODO: change rest of readme to python examples
 
 ## Verifying JWTs from Amazon Cognito
 

@@ -1,0 +1,20 @@
+| Name                                        |    Stmts |     Miss |   Cover |
+|-------------------------------------------- | -------: | -------: | ------: |
+| src/aws\_jwt\_verify/\_\_init\_\_.py        |       36 |        6 |     83% |
+| src/aws\_jwt\_verify/alb.py                 |      114 |       11 |     90% |
+| src/aws\_jwt\_verify/claims\_validator.py   |      183 |       10 |     95% |
+| src/aws\_jwt\_verify/cli.py                 |       35 |       35 |      0% |
+| src/aws\_jwt\_verify/cognito.py             |      112 |       11 |     90% |
+| src/aws\_jwt\_verify/engine.py              |      154 |       25 |     84% |
+| src/aws\_jwt\_verify/exceptions.py          |       86 |        0 |    100% |
+| src/aws\_jwt\_verify/http\_fetcher.py       |       86 |        8 |     91% |
+| src/aws\_jwt\_verify/jwk.py                 |        0 |        0 |    100% |
+| src/aws\_jwt\_verify/jwks\_cache.py         |      193 |       23 |     88% |
+| src/aws\_jwt\_verify/jwt.py                 |      125 |       12 |     90% |
+| src/aws\_jwt\_verify/jwt\_verifier.py       |      178 |       21 |     88% |
+| src/aws\_jwt\_verify/models.py              |      103 |        0 |    100% |
+| src/aws\_jwt\_verify/performance.py         |      299 |       74 |     75% |
+| src/aws\_jwt\_verify/performance\_utils.py  |      167 |      167 |      0% |
+| src/aws\_jwt\_verify/signature\_verifier.py |      155 |       20 |     87% |
+| src/aws\_jwt\_verify/utils.py               |      116 |        6 |     95% |
+|                                   **TOTAL** | **2142** |  **429** | **80%** |

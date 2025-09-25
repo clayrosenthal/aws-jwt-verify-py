@@ -1,7 +1,33 @@
 [project]
-name = "aws-jwt-verify-py"
+name = "aws-jwt-verify"
 version = "0.1.0"
 description = "A library for verifying JWTs signed by Amazon Cognito, Application Load Balancer, and any OIDC-compatible IDP."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["cryptography>=41.0.0"]
+
+[project.optional-dependencies]
+async = ["aiohttp>=3.12.15"]
+
+[project.scripts]
+aws-jwt-verifier = "aws_jwt_verify.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.13.2",
+    "ty>=0.0.1a21",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=7.0.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+]
+addopts = "--cov=aws_jwt_verify --cov-report=markdown"
