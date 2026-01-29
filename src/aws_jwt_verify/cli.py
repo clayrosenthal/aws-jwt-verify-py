@@ -32,15 +32,15 @@ def main():
         prog="aws-jwt-verify",
         description="Verify JWT tokens",
     )
-    top_parser.add_argument(
-        "jwt",
-        help="JWT token to verify",
-    )
     subparsers = top_parser.add_subparsers(dest="command")
 
     # JWT command
     jwt_parser = subparsers.add_parser("jwt")
     jwt_parser.set_defaults(func=jwt_command)
+    jwt_parser.add_argument(
+        "jwt",
+        help="JWT token to verify",
+    )
     jwt_parser.add_argument(
         "--jwks-uri",
         help="JWKS URI to get JWK from",
@@ -55,6 +55,10 @@ def main():
     # Cognito command
     cognito_parser = subparsers.add_parser("cognito")
     cognito_parser.set_defaults(func=cognito_command)
+    cognito_parser.add_argument(
+        "jwt",
+        help="JWT token to verify",
+    )
     cognito_parser.add_argument(
         "--user-pool-id",
         help="Cognito User pool ID",
@@ -74,6 +78,10 @@ def main():
     # ALB command
     alb_parser = subparsers.add_parser("alb")
     alb_parser.set_defaults(func=alb_command)
+    alb_parser.add_argument(
+        "jwt",
+        help="JWT token to verify",
+    )
     alb_parser.add_argument(
         "--alb-arn",
         help="ALB Arn",
